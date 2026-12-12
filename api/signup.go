@@ -1,4 +1,4 @@
-package handlers
+package api
 
 import (
 	"BloggerNews/database"
@@ -11,7 +11,7 @@ import (
 	"net/http"
 )
 
-func SignUp(contextGin *gin.Context) {
+func Signup(contextGin *gin.Context) {
 	user := entity.User{}
 	data, err := contextGin.GetRawData()
 	if err != nil {
@@ -24,9 +24,9 @@ func SignUp(contextGin *gin.Context) {
 		return
 	}
 	_context := context.Background()
-	errCreatRecord := gorm.G[entity.User](database.GormDB).Create(_context, &user)
-	if errCreatRecord != nil {
-		fmt.Println(errCreatRecord)
+	errCreateRecord := gorm.G[entity.User](database.GormDB).Create(_context, &user)
+	if errCreateRecord != nil {
+		fmt.Println(errCreateRecord)
 		contextGin.AbortWithStatusJSON(400, "Couldn't create new User")
 	} else {
 		contextGin.JSON(http.StatusOK, "User is successfully Created")

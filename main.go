@@ -1,9 +1,10 @@
 package main
 
 import (
+	"BloggerNews/api"
+	"BloggerNews/controller"
 	"BloggerNews/database"
 	"BloggerNews/entity"
-	"BloggerNews/handlers"
 	"context"
 	"fmt"
 	"github.com/gin-gonic/gin"
@@ -14,6 +15,7 @@ import (
 func main() {
 	route := gin.Default()
 	route.Use(gin.Logger())
+	route.Static("/static", "./static")
 	route.LoadHTMLGlob("templates/*")
 
 	database.ConnectDatabase()
@@ -26,31 +28,33 @@ func main() {
 	} else {
 		fmt.Println(news.Id)
 	}
-
 	route.GET("/api/v1/ping", func(context *gin.Context) {
 		pingPong(context)
 	})
-
 	route.POST("/api/v1/addNews", func(context *gin.Context) {
-		handlers.AddNews(context)
+		api.AddNews(context)
 	})
-
 	route.GET("/api/v1/getAllNews", func(context *gin.Context) {
-		handlers.GetAllNews(context)
+		api.GetAllNews(context)
 	})
-
-	route.DELETE("/api/v1/deleteNews/:id", handlers.DeleteNewsByID())
-
+	route.DELETE("/api/v1/deleteNews/:id", api.DeleteNewsByID())
 	route.POST("api/v1/signup", func(context *gin.Context) {
-		handlers.SignUp(context)
+		api.Signup(context)
 	})
 	route.POST("api/v1/signIn", func(context *gin.Context) {
-		handlers.SignIn(context)
+		api.SignIn(context)
 	})
 
+	// ------------------------UI------------------------
+
 	route.GET("/home", func(context *gin.Context) {
-		handlers.GetAllNewsForUI(context)
+		api.GetAllNewsForUI(context)
 	})
+
+	route.GET("/signup", controller.SignupForm)
+	route.POST("/signupHandler", controller.Signup)
+	route.GET("/signIn", controller.SignInForm)
+	route.POST("/signInHandler", controller.SignInHandler)
 
 	errPort := route.Run(":8080")
 	if errPort != nil {
