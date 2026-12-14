@@ -3,11 +3,12 @@ package controller
 import (
 	"BloggerNews/database"
 	"BloggerNews/entity"
+	"errors"
 	"github.com/gorilla/sessions"
+	"gorm.io/gorm"
 	"net/http"
 
 	"fmt"
-
 	"github.com/gin-gonic/gin"
 )
 
@@ -28,20 +29,20 @@ func SignInHandler(c *gin.Context) {
 	}
 	Username := c.PostForm("username")
 	Password := c.PostForm("password")
-	user := entity.User{}
+	var user entity.User
 	//var status bool
 
-	//_context := context.Background()
-
-	//user, err := gorm.G[entity.User](database.GormDB).Where("username=?", Username).Scan(&user)
-	database.GormDB.Table("tbluser").
-		Select("'userName'").
-		Where("'userName' = ?", Username).
-		Where("password = ?", Password).
-		Scan(&user)
-	if user.UserName == Username && user.Password == Password {
-		//status = true
-		fmt.Println("loggedIn", user.UserName, user.Password)
+	var userId int
+	err = database.GormDB.Table("tbluser").Select("user_id", userId).Where("'userName' = ? AND password = ?", Username, Password).Find(&user).Error
+	if err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			fmt.Println("wrong username and password...")
+			c.Redirect(301, "/signIn")
+		} else {
+			//status = true
+			fmt.Println("user_id:", userId)
+			fmt.Println("username and password:", user.UserName, user.Password)
+		}
 	}
 	session, err := Store.Get(c.Request, "session")
 	session.Values["username"] = Username
