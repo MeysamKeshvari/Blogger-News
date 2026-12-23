@@ -53,8 +53,12 @@ func main() {
 
 	route.GET("/signup", controller.SignupForm)
 	route.POST("/signupHandler", controller.Signup)
+
 	route.GET("/signIn", controller.SignInForm)
 	route.POST("/signInHandler", controller.SignInHandler)
+
+	route.GET("/addNews", controller.AddNewsForm)
+	route.POST("/addNewsHandler", controller.AddNewsHandler)
 
 	errPort := route.Run(":8080")
 	if errPort != nil {

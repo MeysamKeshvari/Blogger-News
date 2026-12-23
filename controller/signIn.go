@@ -19,7 +19,7 @@ func SignInForm(c *gin.Context) {
 	c.Writer.Header().Set("Expires", "0")
 	c.HTML(http.StatusOK, "signIn.html", nil)
 }
-func SignInHandler(c *gin.Context) {
+func  SignInHandler(c *gin.Context) {
 	c.Writer.Header().Set("Cache-Control", "no-cache,no-store ,must-revalidate")
 	err := c.Request.ParseForm()
 	if err != nil {
