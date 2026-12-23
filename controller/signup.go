@@ -30,7 +30,7 @@ func Signup(c *gin.Context) {
 		Id:        1006,
 		FirstName: firstName,
 		LastName:  lastName,
-		UserName:  username,
+		Username:  username,
 		Password:  password,
 	}
 	_context := context.Background()

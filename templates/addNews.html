@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Blogger News</title>
+    <link rel="stylesheet" href="../static/style.css"/>
+    <!-- Font Awesome CDN link for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+</head>
+<body>
+<div class="wrapper">
+    <div class="title"><span>Add News</span></div>
+    <form action="/signupHandler" method="post">
+
+        <div class="row">
+            <i class="fa fa-align-center"></i>
+            <input name="title" type="text" placeholder="Title" required/>
+        </div>
+        <div class="row">
+            <i class="fa fa-align-center"></i>
+            <input name="description" type="text" placeholder="Description" required/>
+        </div>
+        <div class="row">
+            <i class="fas fa-clock"></i>
+            <input name="time" type="text" placeholder="Time" required/>
+        </div>
+        <div class="row">
+            <i class="fas fa-calendar-alt"></i>
+            <input name="date" type="password" placeholder="Date" required/>
+        </div>
+
+        <div class="row button">
+            <input type="submit" value="Submit"/>
+        </div>
+
+        <div class="signup-link">News by<a href="#"> user </a></div>
+    </form>
+</div>
+</body>
+</html>
